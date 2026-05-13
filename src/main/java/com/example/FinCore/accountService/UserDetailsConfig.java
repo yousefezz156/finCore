@@ -14,7 +14,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class UserDetailsConfig implements UserDetails {
 
-    Account account;
+    private final Account account;
 
 
     @Override

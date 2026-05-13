@@ -14,6 +14,4 @@ public class CreateAccountRequest {
     String phoneNumber;
     LocalDate dateOfBirth;
     String country;
-
-
 }

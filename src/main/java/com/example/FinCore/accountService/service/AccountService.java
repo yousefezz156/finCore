@@ -8,6 +8,9 @@ import com.example.FinCore.accountService.model.Account;
 import com.example.FinCore.accountService.model.AccountType;
 import jakarta.persistence.PrePersist;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -16,7 +19,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 @Service
 @RequiredArgsConstructor
-public class AccountService {
+public class AccountService implements UserDetailsService {
 
  private final AccountRepo accountRepo;
 
@@ -87,5 +90,12 @@ public class AccountService {
 
 
         return response;
+    }
+
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+       // Returning null here will cause errors later.
+        // Throw an exception or return a temporary User object.
+        throw new UsernameNotFoundException("User not found: " + username);
     }
 }

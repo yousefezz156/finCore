@@ -11,6 +11,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.NoOpPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
@@ -31,23 +32,15 @@ import org.springframework.security.web.SecurityFilterChain;
 //        return http.build();
 //    }
 //
-//    @Bean
-//    public AuthenticationProvider authenticationProvider(){
-//
-//        DaoAuthenticationProvider provider =  new DaoAuthenticationProvider();
-//
-//        //here we are disabling the encoder for the password and making the password to be seen as a plain text(normal string)
-//        provider.setPasswordEncoder(NoOpPasswordEncoder.getInstance());
-//
-//        return provider;
-//    }
 //
 //}
 
 @Configuration
 @EnableWebSecurity
+@RequiredArgsConstructor
 public class SecurityConfig {
 
+    private final UserDetailsService userDetailsService;
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
             throws Exception {
@@ -57,5 +50,12 @@ public class SecurityConfig {
                         .anyRequest().permitAll()
                 );
         return http.build();
+    }
+
+    @Bean
+    public AuthenticationProvider authenticationProvider(){
+        DaoAuthenticationProvider provider= new DaoAuthenticationProvider(userDetailsService);
+        provider.setPasswordEncoder(new BCryptPasswordEncoder());
+        return provider;
     }
 }
